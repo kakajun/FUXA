@@ -34,6 +34,28 @@
 
 **局限**：这些是静态符号，**不随点位变化**。需要分合/变色时改用下面的动态函数。
 
+## A2. PV-光伏 小部件（`server/_widgets/PV-光伏/`，50 个）
+
+依据《建筑光储直柔系统设计及安装标准图集-2024》（川 2024G169-TY）图例页绘制，
+**国标「矩形框 + 代号」画法**，40×40 `viewBox`，浅灰描边。文件名保留图集代号前缀。
+生成器：`.workbuddy/tools/gen_pv_widgets.py`。路径 `/_widgets/PV-光伏/<文件名>.svg`。
+
+| 分类 | 代号 → 文件 | 名称 |
+|---|---|---|
+| 发电汇流 | `PV-pv-module` `pv-string` `pv-array` | 光伏组件 / 组串 / 子方阵 |
+| 发电汇流 | `HLX-combiner-box` `combiner-box-negative` `combiner-ct` | 汇流箱 / 负汇流箱 / 汇流箱 CT |
+| 储能（图例） | `SB-battery-pack` | 储能电池组 |
+| 变换器 | `PVC-dcdc-pv` `BPC-dcdc-unidir` `GIC-acdc-bidir` `PCS-acdc-unidir` `ESC-dcdc-ess` `BVC-dcdc-bidir` | 单向/双向 DC-DC、AC-DC 隔离型变换器 |
+| 逆变器 | `inverter-central` `inverter-string` `pv-integrated-inverter` | 集中式 / 组串式 / 一体式光伏接入机 |
+| 开关保护 | `QA-ac-breaker` `QD-dc-breaker` `QR-dc-rcd-breaker` `QS-dc-isolator` `TST-transfer-switch` | 交直流断路器、剩余电流断路器、隔离开关、电子切换 |
+| 开关保护 | `SPD-dc-surge-protector` `IMD-insulation-monitor` `RCM-residual-current-1` `RCMn-residual-current-n` `MP-micro-protection-1` `MPn-micro-protection-n` | 浪涌 / 绝缘监测 / 剩余电流 / 微机保护 |
+| 计量传感 | `Ad1-dc-meter-unidir` `Ad2-dc-meter-bidir` `ac-meter` `HOE-hall-sensor` `FL-shunt` `PT-temp-probe` `CTZ-residual-ct` `HCT-arc-detector` `IDT-smart-terminal` | 电表 / 霍尔 / 分流器 / 温度 / 剩余电流 / 电弧 / 终端 |
+| 系统图特有 | `anti-reverse-diode` `power-protection-controller` `pv-ocp` `pv-array-ocp` | 防反二极管 / 电源保护控制 / 过电流保护 |
+| 配电 | `dc-bus` `dc-cable` `grid-tie-cabinet` `box-transformer` `grid-10kv` `dc-load` `ac-load` | 直流母线 / 电缆 / 并网柜 / 箱变 / 电网 / 负载 |
+| 辅件 | `tracker` `irradiance-sensor` `JB-joint-clamp` | 跟踪支架 / 辐照仪 / 并沟线夹 |
+
+**用途**：光伏 / 光储直柔项目的静态一次图。要随点位变化时走 C 类动态函数（本批尚未动态化）。
+
 ## B. 内置形状库（`client/src/assets/lib/svgeditor/shapes/img/`，154 个）
 
 FUXA 自带，编辑器「图形 / 动画 / 过程工程」面板里拖用。以 P&ID 为主，少量可借用于电气：
@@ -72,6 +94,7 @@ FUXA 自带，编辑器「图形 / 动画 / 过程工程」面板里拖用。以
 |---|---|
 | 复刻一张电气截图 | 底图法 + `fuxa-image-to-hmi` skill，符号只做叠加 |
 | 静态一次系统图，接点位只显示数值 | A 类小部件拖入即可 |
+| 光伏 / 光储直柔项目 | A2 类 PV-光伏 50 个（图集画法，含逆变器/PCS/保护/计量） |
 | 开关要能点、能变色 | C 类 `breaker` / `disconnector` / `ground_switch` |
 | 整幅矢量图要随值联动 | C 类函数 + `push_vector.py --name <画面名> --reset` |
-| 器件库里没有 | 扩展 `gen_electrical_widgets.py`（静态）或 `gen_vector.py`（动态），**不要临场手画** |
+| 器件库里没有 | 扩展 `gen_electrical_widgets.py` / `gen_pv_widgets.py`（静态）或 `gen_vector.py`（动态），**不要临场手画** |
