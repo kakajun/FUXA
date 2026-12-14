@@ -94,4 +94,5 @@ server/_widgets/*
 .agents/
 
 
-.workbuddy
+.workbuddy/*
+!.workbuddy/skills/
