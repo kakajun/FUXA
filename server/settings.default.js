@@ -3,8 +3,8 @@ module.exports = {
     // Version to manage update
     version: 1.4,
 
-    // Standard language (editor)
-    language: 'en',
+    // Standard language (editor) — 本机汉化：默认简体中文
+    language: 'zh-cn',
 
     // Hide the editor onboarding wizard when entering editor mode
     hideEditorOnboarding: false,
