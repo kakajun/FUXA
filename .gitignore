@@ -90,6 +90,7 @@ server/_appdata
 
 server/_widgets/*
 !server/_widgets/Electrical/
+!server/_widgets/PV-光伏/
 
 .agents/
 
