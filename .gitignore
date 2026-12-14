@@ -88,9 +88,10 @@ server/_appdata
 #server/package-lock.json
 #client/package-lock.json
 
-server/_widgets
+server/_widgets/*
+!server/_widgets/Electrical/
 
 .agents/
-AGENTS.md
+
 
 .workbuddy
