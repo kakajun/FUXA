@@ -429,6 +429,7 @@ export class EditorComponent implements OnInit, AfterViewInit, OnDestroy {
         let temp = this.winRef.nativeWindow.svgEditor.getShapes();
         let grps = [];
         Object.keys(temp).forEach(grpk => {
+            if (grpk === 'editor.processeng') { return; }   // 隐藏「过程工程」分组
             grps.push({ name: grpk, shapes: temp[grpk] });
         }),
         this.shapesGrps = grps;
