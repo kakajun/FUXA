@@ -91,7 +91,7 @@ server/_appdata
 server/_widgets/*
 !server/_widgets/Electrical/
 !server/_widgets/PV-光伏/
-
+dist/
 .agents/
 汉化Fuxa软件界面.miora
 建筑光储直柔系统设计及安装标准图集-2024.pdf

@@ -277,12 +277,22 @@ module.exports = {
                         var group = { name: resourcesDirs[i], items: [] };
                         var dirPath = path.resolve(runtime.settings.widgetsFileDir, resourcesDirs[i]);
                         var wwwSubDir = path.join('_widgets', resourcesDirs[i]);
+                        var labels = {};
+                        try {
+                            const labelFile = path.join(dirPath, '_labels.json');
+                            if (fs.existsSync(labelFile)) {
+                                labels = JSON.parse(fs.readFileSync(labelFile, 'utf8'));
+                            }
+                        } catch (err) {
+                            labels = {};
+                        }
                         var files = getFilesRecursive(dirPath, ['.svg']);
                         for (var x = 0; x < files.length; x++) {
                             var filename = files[x];
                             group.items.push({
                                 path: path.join(wwwSubDir, files[x]).split(path.sep).join(path.posix.sep),
-                                name: filename
+                                name: filename,
+                                label: labels[filename]
                             });
                         }
                         result.groups.push(group);
